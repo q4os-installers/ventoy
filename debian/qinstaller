@@ -1,0 +1,21 @@
+#***q4os*setup*config*header*do*not*delete*it***#
+
+TEMPLATES_DIR="qinstaller_templates"
+
+PK_NAME="q4os-ventoy"
+APPNAME_DESC="Ventoy"
+
+#-.deb entries
+APPLNK_ENTRY="1"
+DESKTOP_ENTRY="1"
+MENU_ENTRY="1"
+KEYRING_ENTRY="1"
+REG_ENTRY="1"
+UNINSTALL_ENTRY="1"
+APP_ICON="ventoy"
+APP_LINK="/usr/bin/ventoy-web"
+
+#-.qsi entries
+PK_VERS="3.2-a1"
+Q4VER_MIN="3.0"
+QS_ARCHES="all"

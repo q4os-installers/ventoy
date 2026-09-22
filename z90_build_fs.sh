@@ -50,11 +50,14 @@ cp /$TMPWKDIR/_00_fsbuild/opt/ventoy-usb/WebUI/static/img/VentoyLogo.png /$TMPWK
 
 echo
 read -p "before deb package building, press enter to continue ..." RDVAR_XYZ
+# the built filesystem is the source package's payload, so it moves inside the
+# copy debian/rules builds from
+mv $TMPWKDIR/_00_fsbuild $TMPWKDIR/src/
 cd $TMPWKDIR/src/
-dash /opt/program_files/q4os-devpack/appsetup/create_q4app_setup.sh installer.cfg
+dpkg-buildpackage -us -uc -b
 
 echo
 read -p "before copying resulted files, press enter to continue ..." RDVAR_XYZ
 rm -rf $OUTDIR1/
 mkdir -p $OUTDIR1/
-cp $TMPWKDIR/_00_setup_out/*.esh $TMPWKDIR/_00_setup_out/*.qsi $OUTDIR1/
+cp $TMPWKDIR/*.deb $OUTDIR1/
